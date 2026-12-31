@@ -1,0 +1,7 @@
+file(GLOB_RECURSE objects RELATIVE "${OBJECT_ROOT}" "${OBJECT_ROOT}/*.o")
+foreach(object IN LISTS objects)
+  if(object MATCHES "(^|/)[.][^/]+/")
+    get_filename_component(filename "${object}" NAME)
+    configure_file("${OBJECT_ROOT}/${object}" "${OBJECT_ROOT}/${filename}" COPYONLY)
+  endif()
+endforeach()

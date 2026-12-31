@@ -1,0 +1,8 @@
+include LICENSE README.md README_zh.md CHANGELOG.md
+include manifests/*.json manifests/SHA256SUMS
+include src/kanon_bench/eval/base/ascend_device_filter.c
+recursive-include docs *.md
+prune kernels
+prune leaderboard
+prune tests
+global-exclude *.py[cod] __pycache__

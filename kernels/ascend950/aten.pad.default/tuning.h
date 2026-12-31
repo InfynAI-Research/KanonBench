@@ -1,0 +1,3 @@
+#pragma once
+#define KANON_TUNE_TILE_BYTES 65536
+#define KANON_TUNE_CORES 56

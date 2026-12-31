@@ -1,0 +1,9 @@
+#pragma once
+
+#define KANON_TUNE_TILE_C 256
+static_assert(KANON_TUNE_TILE_C > 0 && KANON_TUNE_TILE_C <= 256);
+static_assert(KANON_TUNE_TILE_C % 64 == 0);
+
+enum ConvType { BF16_DATA, HALF_DATA, FLOAT_DATA, DOUBLE_DATA, COMPLEX_HALF_DATA,
+                COMPLEX_FLOAT_DATA, COMPLEX_DOUBLE_DATA, BYTE_DATA, CHAR_DATA,
+                SHORT_DATA, INT_DATA, LONG_DATA };

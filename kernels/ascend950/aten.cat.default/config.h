@@ -1,0 +1,8 @@
+#pragma once
+
+#define KANON_TUNE_TILE_BYTES 65536
+#define KANON_TUNE_CORE_COUNT 56
+
+static_assert(KANON_TUNE_TILE_BYTES > 0 && KANON_TUNE_TILE_BYTES <= 98304);
+static_assert(KANON_TUNE_TILE_BYTES % 256 == 0);
+static_assert(KANON_TUNE_CORE_COUNT > 0 && KANON_TUNE_CORE_COUNT <= 56);

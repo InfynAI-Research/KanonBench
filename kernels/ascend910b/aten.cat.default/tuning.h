@@ -1,0 +1,4 @@
+#pragma once
+
+#define KANON_TUNE_TILE_BYTES 32768
+#define KANON_TUNE_MAX_CORES 40

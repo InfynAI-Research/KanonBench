@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=78.1.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kanon-bench"
+version = "0.1.0"
+description = "Trace-grounded, multi-shape, multi-generation Ascend NPU kernel optimization benchmark and verified AscendC kernel zoo."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+authors = [
+  { name = "KanonBench Contributors" },
+]
+keywords = ["ascend", "npu", "ascendc", "kernel-optimization", "benchmark", "pytorch", "llm-inference"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+kanon-bench = "kanon_bench.cli:main"
+kbench = "kanon_bench.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"kanon_bench.eval.base" = ["ascend_device_filter.c"]
+
+[tool.setuptools.data-files]
+"share/kanon_bench/manifests" = [
+  "manifests/ascend_a2.json",
+  "manifests/ascend_a5.json",
+  "manifests/chips.json",
+  "manifests/subsets.json",
+  "manifests/SHA256SUMS",
+]

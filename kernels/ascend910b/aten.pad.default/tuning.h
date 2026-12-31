@@ -1,0 +1,8 @@
+#pragma once
+
+#define KANON_TUNE_TILE_BYTES 32768
+#define KANON_TUNE_CORES 40
+
+static_assert(KANON_TUNE_TILE_BYTES > 0 && KANON_TUNE_TILE_BYTES <= 65536);
+static_assert(KANON_TUNE_TILE_BYTES % 256 == 0);
+static_assert(KANON_TUNE_CORES > 0 && KANON_TUNE_CORES <= 40);

@@ -1,0 +1,19 @@
+#include "double_args.h"
+#define SOLVE_DEVICE
+#define SOLVE_GLOBAL
+using GM_ADDR = void *;
+#include "scalar.h"
+
+extern "C" __global__ __aicpu__ unsigned int double_solve(DoubleArgs *args) {
+    System sys{args->order, args->columns, args->rowA, args->colA,
+               args->rowB, args->colB, args->flags};
+    int64_t panels = (args->columns - 1) / lanes + 1;
+    for (int64_t job = 0; job < args->batches * panels; ++job) {
+        sys.locate(job, panels, args->meta, args->rank);
+        if (args->kind == 1)
+            scalarSolve<double,double>(sys, args->matrix, args->rhs, args->output);
+        else
+            scalarSolve<double,double,true>(sys, args->matrix, args->rhs, args->output);
+    }
+    return 0;
+}

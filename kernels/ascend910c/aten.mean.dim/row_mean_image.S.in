@@ -1,0 +1,10 @@
+.section .rodata
+.balign 16
+.global row_mean_image_begin
+.hidden row_mean_image_begin
+.global row_mean_image_end
+.hidden row_mean_image_end
+row_mean_image_begin:
+.incbin "@row_mean_elf@"
+row_mean_image_end:
+.section .note.GNU-stack,"",%progbits

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Source hashes and frozen data use the exact bytes in the release.
+kernels/** -text
+manifests/** -text
+leaderboard/** -text

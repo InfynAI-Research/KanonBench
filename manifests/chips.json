@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "chips": {
+    "ascend910b": {
+      "backend": "ascend",
+      "arch": "x86_64",
+      "generation": "Ascend A2",
+      "label": "Ascend 910B2C",
+      "default_cann": "9.2.1",
+      "suite_id": "ascend_a2",
+      "manifest_relpath": "manifests/ascend_a2.json",
+      "manifest_sha256": "2b4cd60cc589bfd41cfa8a8644e7c28c1a4fd641d274d8318815a82f93f7ab09",
+      "profiled_on": "ascend910b",
+      "smoke_ops": [
+        "aten.softplus.default",
+        "aten.pow.Tensor_Scalar",
+        "aten.relu.default",
+        "aten.silu.default",
+        "aten.neg.default"
+      ]
+    },
+    "ascend910c": {
+      "backend": "ascend",
+      "arch": "aarch64",
+      "generation": "Ascend A2",
+      "label": "Ascend 910C",
+      "default_cann": "9.2.1",
+      "suite_id": "ascend_a2",
+      "manifest_relpath": "manifests/ascend_a2.json",
+      "manifest_sha256": "2b4cd60cc589bfd41cfa8a8644e7c28c1a4fd641d274d8318815a82f93f7ab09",
+      "profiled_on": "ascend910b",
+      "notes": "Evaluated on the shared Ascend A2 workload manifest (profiled on 910B2C) for controlled intra-generation scaling comparison.",
+      "smoke_ops": [
+        "aten.softplus.default",
+        "aten.pow.Tensor_Scalar",
+        "aten.relu.default",
+        "aten.silu.default",
+        "aten.neg.default"
+      ]
+    },
+    "ascend950": {
+      "backend": "ascend",
+      "arch": "x86_64",
+      "generation": "Ascend A5",
+      "label": "Ascend 950PR",
+      "default_cann": "9.3.0",
+      "suite_id": "ascend_a5",
+      "manifest_relpath": "manifests/ascend_a5.json",
+      "manifest_sha256": "0fdd3d9a3e0f3d340bd872fb65ffd9b30f3e7adcd9107bac2165af3010e7e085",
+      "profiled_on": "ascend950",
+      "smoke_ops": [
+        "aten.softplus.default",
+        "aten.pow.Tensor_Scalar",
+        "aten.relu.default",
+        "aten.silu.default",
+        "aten.neg.default"
+      ]
+    }
+  }
+}
